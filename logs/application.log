@@ -1,0 +1,35 @@
+2026-12-21 18:57:02.415 [main] INFO  c.c.m.MovieBookingApplication - Starting MovieBookingApplication using Java 17.0.12 with PID 8812 (C:\Users\taaan\OneDrive\Desktop\College Project\movie-booking\movie-booking\target\classes started by taaan in C:\Users\taaan\OneDrive\Desktop\College Project\movie-booking\movie-booking)
+2026-12-21 18:57:02.417 [main] DEBUG c.c.m.MovieBookingApplication - Running with Spring Boot v3.3.5, Spring v6.1.14
+2026-12-21 18:57:02.419 [main] INFO  c.c.m.MovieBookingApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-21 18:57:03.541 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-21 18:57:03.547 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-21 18:57:03.548 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-21 18:57:03.596 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-21 18:57:04.097 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-21 18:57:04.231 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@13c90c06
+2026-12-21 18:57:04.233 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-21 18:57:04.277 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-21 18:57:05.458 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-21 18:57:05.741 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-21 18:57:05.765 [main] INFO  c.c.m.MovieBookingApplication - Started MovieBookingApplication in 3.971 seconds (process running for 4.631)
+2026-12-21 18:57:15.677 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-21 18:58:49.434 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-21 18:58:49.441 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-21 18:59:00.423 [main] INFO  c.c.m.MovieBookingApplication - Starting MovieBookingApplication using Java 17.0.12 with PID 14156 (C:\Users\taaan\OneDrive\Desktop\College Project\movie-booking\movie-booking\target\classes started by taaan in C:\Users\taaan\OneDrive\Desktop\College Project\movie-booking\movie-booking)
+2026-12-21 18:59:00.427 [main] DEBUG c.c.m.MovieBookingApplication - Running with Spring Boot v3.3.5, Spring v6.1.14
+2026-12-21 18:59:00.429 [main] INFO  c.c.m.MovieBookingApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-21 18:59:01.630 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-21 18:59:01.633 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-21 18:59:01.633 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-21 18:59:01.678 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-21 18:59:02.216 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-21 18:59:02.346 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@68f776ee
+2026-12-21 18:59:02.348 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-21 18:59:02.391 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-21 18:59:03.507 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-21 18:59:03.785 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-21 18:59:03.810 [main] INFO  c.c.m.MovieBookingApplication - Started MovieBookingApplication in 4.014 seconds (process running for 4.685)
+2026-12-21 18:59:15.487 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-21 18:59:21.365 [http-nio-8080-exec-2] INFO  c.c.moviebooking.service.UserService - Invalid email or password
+2026-12-21 18:59:38.014 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-21 18:59:38.021 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

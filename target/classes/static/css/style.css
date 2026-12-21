@@ -1,0 +1,6 @@
+body { background: #f4f6f9; }
+.seat-grid { display: grid; grid-template-columns: repeat(5, 70px); gap: 10px; justify-content: center; }
+.seat { height: 50px; border: 2px solid #198754; background: #fff; color: #198754; border-radius: 8px; font-weight: bold; }
+.seat.selected { background: #198754; color: #fff; }
+.seat.booked { background: #dc3545; border-color: #dc3545; color: #fff; cursor: not-allowed; }
+.screen { background: #343a40; color: #fff; text-align: center; padding: 6px; border-radius: 6px; margin-bottom: 20px; }
