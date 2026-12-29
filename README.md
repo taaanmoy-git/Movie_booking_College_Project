@@ -1,4 +1,4 @@
-# Simple Movie Ticket Booking System (Java Spring Boot + MySQL)
+# Simple Movie Ticket Booking System (Java Spring Boot + MySQL + HTML + CSS + Java Script + Bootstrap)
 
 5 movies, 20 seats each. Users register, log in, pick free seats, book and cancel tickets.
 Admin can view all bookings.
@@ -11,8 +11,9 @@ Admin can view all bookings.
 2. MySQL username and password is root.
 2. Run: `mvn spring-boot:run`
 3. Open http://localhost:8080
-4. Admin login: admin@movie.com / admin (created automatically). 
-5. Register a new account for a normal user.
+4. Admin login: admin@movie.com / admin (created automatically).
+5. User1 login: tanmoy@movie.com / tanmoy (created automatically).
+6. Register a new account for a normal user.
 
 ## REST APIs
 | Method | URL | Purpose |
