@@ -14,7 +14,7 @@
   <div id="message" class="alert d-none"></div>
   <table class="table table-bordered bg-white">
     <thead class="table-dark">
-      <tr><th>ID</th><th>User</th><th>Email</th><th>Movie</th><th>Seat No</th></tr>
+      <tr><th>ID</th><th>User</th><th>Email</th><th>Movie</th><th>Seat No</th><th>Action</th></tr>
     </thead>
     <tbody id="bookingList"></tbody>
   </table>
@@ -24,18 +24,26 @@
 <script>
   const user = requireLogin();
   renderNavbar();
-
+  loadAll();
   async function loadAll() {
     try {
-      const bookings = await api('/admin/bookings?adminId=' + user.id);
+      const bookings = await api('/admin/allbookings?adminId=' + user.id);
       document.getElementById('bookingList').innerHTML = bookings.map(b => `
         <tr>
           <td>${b.id}</td><td>${b.user.name}</td><td>${b.user.email}</td>
           <td>${b.movie.title}</td><td>${b.seatNo}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="cancelBooking(${b.id})">Cancel</button></td>
         </tr>`).join('');
     } catch (e) { showMessage(e.message); }
   }
-  loadAll();
+  async function cancelBooking(id) {
+    if (!confirm('Cancel this booking?')) return;
+    try {
+      await api('/bookings/' + id + '?userId=' + user.id, { method: 'DELETE' });
+      showMessage('Booking cancelled', 'success');
+      loadAll();
+    } catch (e) { showMessage(e.message); }
+  }
 </script>
 </body>
 </html>

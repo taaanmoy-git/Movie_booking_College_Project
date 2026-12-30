@@ -1,71 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Select Seats</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Select Seats</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
 <div id="navbar"></div>
 <div class="container mt-4" style="max-width: 500px;">
-  <h3 id="movieTitle" class="text-center"></h3>
-  <div id="message" class="alert d-none"></div>
-  <div class="screen">SCREEN</div>
-  <div class="seat-grid" id="seatGrid"></div>
-  <p class="text-center mt-3">
-    <span class="badge bg-success">Selected</span>
-    <span class="badge bg-danger">Booked</span>
-    <span class="badge border text-success">Free</span>
-  </p>
-  <div class="text-center">
-    <button class="btn btn-primary" onclick="bookSeats()">Book Selected Seats</button>
-  </div>
+    <h3 id="movieTitle" class="text-center"></h3>
+    <div id="message" class="alert d-none"></div>
+    <div class="screen">SCREEN</div>
+    <div class="seat-grid" id="seatGrid"></div>
+    <p class="text-center mt-3">
+        <span class="badge bg-success">Selected</span>
+        <span class="badge bg-danger">Booked</span>
+        <span class="badge border text-success">Free</span>
+    </p>
+    <div class="text-center">
+        <button class="btn btn-primary" onclick="bookSeats()">Book Selected Seats</button>
+    </div>
 </div>
 
 <script src="js/app.js"></script>
 <script>
-  const user = requireLogin();
-  renderNavbar();
-  const movieId = new URLSearchParams(window.location.search).get('movieId');
-  let selected = [];
+    const user = requireLogin();
+    renderNavbar();
+    const movieId = new URLSearchParams(window.location.search).get('movieId');
+    let selected = [];
 
-  async function loadMovieTitle() {
-    const movies = await api('/movies');
-    const movie = movies.find(m => m.id == movieId);
-    document.getElementById('movieTitle').textContent = movie ? movie.title : 'Movie';
-  }
-
-  async function loadSeats() {
-    const seats = await api('/movies/' + movieId + '/seats');
-    document.getElementById('seatGrid').innerHTML = seats.map(s => {
-      const cls = s.booked ? 'seat booked' : (selected.includes(s.seatNo) ? 'seat selected' : 'seat');
-      return `<button class="${cls}" ${s.booked ? 'disabled' : ''} onclick="toggleSeat(${s.seatNo})">${s.seatNo}</button>`;
-    }).join('');
-  }
-
-  function toggleSeat(no) {
-    selected = selected.includes(no) ? selected.filter(n => n !== no) : [...selected, no];
-    loadSeats();
-  }
-
-  async function bookSeats() {
-    try {
-      await api('/bookings', {
-        method: 'POST',
-        body: JSON.stringify({ userId: user.id, movieId: Number(movieId), seatNos: selected })
-      });
-      window.location.href = 'bookings.html';
-    } catch (e) {
-      showMessage(e.message);
-      selected = [];
-      loadSeats();
+    async function loadMovieTitle() {
+        const movies = await api('/movies');
+        const movie = movies.find(m => m.id == movieId);
+        document.getElementById('movieTitle').textContent = movie ? movie.title : 'Movie';
     }
-  }
 
-  loadMovieTitle();
-  loadSeats();
+    async function loadSeats() {
+        const seats = await api('/movies/' + movieId + '/seats');
+        document.getElementById('seatGrid').innerHTML = seats.map(s => {
+            const cls = s.booked ? 'seat booked' : (selected.includes(s.seatNo) ? 'seat selected' : 'seat');
+            return `<button class="${cls}" ${s.booked ? 'disabled' : ''} onclick="toggleSeat(${s.seatNo})">${s.seatNo}</button>`;
+        }).join('');
+    }
+
+    function toggleSeat(no) {
+        selected = selected.includes(no) ? selected.filter(n => n !== no) : [...selected, no];
+        loadSeats();
+    }
+
+    async function bookSeats() {
+        try {
+            await api('/bookings', {
+                method: 'POST',
+                body: JSON.stringify({userId: user.id, movieId: Number(movieId), seatNos: selected})
+            });
+            window.location.href = 'bookings.html';
+        } catch (e) {
+            showMessage(e.message);
+            selected = [];
+            loadSeats();
+        }
+    }
+
+    loadMovieTitle();
+    loadSeats();
 </script>
 </body>
 </html>

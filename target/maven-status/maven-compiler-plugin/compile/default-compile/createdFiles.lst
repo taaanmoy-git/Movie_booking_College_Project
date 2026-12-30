@@ -4,11 +4,11 @@ com\college\moviebooking\model\Booking.class
 com\college\moviebooking\controller\BookingController.class
 com\college\moviebooking\service\UserService.class
 com\college\moviebooking\model\Movie.class
-com\college\moviebooking\controller\GlobalExceptionHandler.class
 com\college\moviebooking\repository\UserRepository.class
 com\college\moviebooking\repository\MovieRepository.class
 com\college\moviebooking\DataLoader.class
 com\college\moviebooking\model\Role.class
+com\college\moviebooking\exceptions\GlobalExceptionHandler.class
 com\college\moviebooking\repository\BookingRepository.class
 com\college\moviebooking\controller\MovieController.class
 com\college\moviebooking\controller\BookingController$BookingRequest.class

@@ -2,6 +2,8 @@ package com.college.moviebooking.controller;
 
 import com.college.moviebooking.model.User;
 import com.college.moviebooking.service.UserService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -17,12 +19,17 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public User register(@RequestBody User user) {
-        return userService.register(user);
+    public ResponseEntity<User> register(@RequestBody User user) {
+        return ResponseEntity.ok(userService.register(user));
     }
 
     @PostMapping("/login")
-    public User login(@RequestBody Map<String, String> body) {
-        return userService.login(body.get("email"), body.get("password"));
+    public ResponseEntity<?> login(@RequestBody Map<String, String> body) {
+        try {
+            User user = userService.login(body.get("email"), body.get("password"));
+            return ResponseEntity.ok(user);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", e.getMessage()));
+        }
     }
 }

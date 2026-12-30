@@ -2,10 +2,13 @@ package com.college.moviebooking.service;
 
 import com.college.moviebooking.model.Booking;
 import com.college.moviebooking.model.Movie;
+import com.college.moviebooking.model.Role;
 import com.college.moviebooking.model.User;
 import com.college.moviebooking.repository.BookingRepository;
 import com.college.moviebooking.repository.MovieRepository;
 import com.college.moviebooking.repository.UserRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,6 +18,8 @@ import java.util.*;
 @Service
 public class BookingService {
 
+    private static final Logger log =
+            LoggerFactory.getLogger(BookingService.class);
     public static final int TOTAL_SEATS = 20;
 
     private final BookingRepository bookingRepository;
@@ -74,13 +79,36 @@ public class BookingService {
     }
 
     public List<Booking> getUserBookings(Long userId) {
-        return bookingRepository.findByUserId(userId);
+        log.info("Fetching bookings for userId: {}", userId);
+        // Validate user ID
+        if (userId == null || userId <= 0) {
+            throw new IllegalArgumentException("Invalid user ID");
+        }
+        // Check whether the user exists
+        if (!userRepository.existsById(userId)) {
+            throw new IllegalArgumentException("User not found");
+        }
+        // Retrieve bookings from the database
+        List<Booking> bookings = bookingRepository.findByUserId(userId);
+        // Check whether bookings exist
+        if (bookings.isEmpty()) {
+            throw new IllegalArgumentException("No bookings found");
+        }
+        log.info("Successfully fetched {} bookings for userId: {}",
+                bookings.size(), userId);
+        return bookings;
     }
 
     public void cancel(Long bookingId, Long userId) {
         Booking booking = bookingRepository.findById(bookingId)
                 .orElseThrow(() -> new IllegalArgumentException("Booking not found"));
-        if (!booking.getUser().getId().equals(userId)) {
+        // Check whether the user exists
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> {
+                    return new IllegalArgumentException("User not found");
+                });
+
+        if (user.getRole() != Role.ADMIN && !booking.getUser().getId().equals(userId)) {
             throw new IllegalArgumentException("You can cancel only your own bookings");
         }
         bookingRepository.delete(booking);
@@ -88,10 +116,20 @@ public class BookingService {
 
     public List<Booking> getAllBookings(Long adminId) {
         User admin = userRepository.findById(adminId)
-                .orElseThrow(() -> new IllegalArgumentException("User not found"));
-        if (!"ADMIN".equals(admin.getRole())) {
+                .orElseThrow(() ->
+                        new IllegalArgumentException("User not found"));
+        // Validate admin role using enum comparison
+        if (admin.getRole() != Role.ADMIN) {
             throw new IllegalArgumentException("Only admin can view all bookings");
         }
-        return bookingRepository.findAll();
+        // Retrieve all booking records from the database
+        List<Booking> bookings = bookingRepository.findAll();
+        // Check whether bookings exist
+        if (bookings.isEmpty()) {
+            throw new IllegalArgumentException("No bookings found");
+        }
+        log.info("Successfully fetched {} bookings for adminId: {}",
+                bookings.size(), adminId);
+        return bookings;
     }
 }

@@ -24,6 +24,7 @@
 <script>
   const user = requireLogin();
   renderNavbar();
+  loadBookings();
 
   async function loadBookings() {
     try {
@@ -48,8 +49,6 @@
       loadBookings();
     } catch (e) { showMessage(e.message); }
   }
-
-  loadBookings();
 </script>
 </body>
 </html>

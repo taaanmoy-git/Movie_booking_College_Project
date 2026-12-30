@@ -24,24 +24,36 @@ public class UserService {
         if (user.getName() == null || user.getName().isBlank()
                 || user.getEmail() == null || user.getEmail().isBlank()
                 || user.getPassword() == null || user.getPassword().length() < 4) {
+            log.warn("Registration failed: Invalid user details");
             throw new IllegalArgumentException("Enter name, email and a password of at least 4 characters");
         }
         if (userRepository.findByEmail(user.getEmail()).isPresent()) {
+            log.warn("Registration failed: Email already registered");
             throw new IllegalArgumentException("Email is already registered");
         }
         user.setId(null);
         user.setRole(Role.USER);
         user.setPassword(encoder.encode(user.getPassword()));
-        return userRepository.save(user);
+        User savedUser = userRepository.save(user);
+        log.info("User registered successfully. User ID: {}",
+                savedUser.getId());
+        return savedUser;
     }
 
     public User login(String email, String password) {
+        log.info("User login initiated");
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new IllegalArgumentException("Invalid email or password"));
+                .orElseThrow(() -> {
+                    log.warn("Login failed: Invalid email or password");
+                    return new IllegalArgumentException(
+                            "Invalid email or password");
+                });
         if (!encoder.matches(password, user.getPassword())) {
             log.info("Invalid email or password");
             throw new IllegalArgumentException("Invalid email or password");
         }
+        log.info("User logged in successfully. User ID: {}, Role: {}",
+                user.getId(), user.getRole());
         return user;
     }
 }
