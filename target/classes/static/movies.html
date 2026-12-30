@@ -19,7 +19,7 @@
 <script>
   requireLogin();
   renderNavbar();
-
+  loadMovies();
   async function loadMovies() {
     try {
       const movies = await api('/movies');
@@ -33,7 +33,6 @@
         </div>`).join('');
     } catch (e) { showMessage(e.message); }
   }
-  loadMovies();
 </script>
 </body>
 </html>
