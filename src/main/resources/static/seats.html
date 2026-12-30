@@ -30,11 +30,17 @@
     renderNavbar();
     const movieId = new URLSearchParams(window.location.search).get('movieId');
     let selected = [];
+    loadMovieTitle();
+    loadSeats();
 
     async function loadMovieTitle() {
-        const movies = await api('/movies');
-        const movie = movies.find(m => m.id == movieId);
-        document.getElementById('movieTitle').textContent = movie ? movie.title : 'Movie';
+        try {
+            // Get movie by ID
+            const movie = await api('/movies/' + movieId);
+            document.getElementById('movieTitle').textContent = movie.title;
+        } catch (e) {
+            showMessage(e.message);
+        }
     }
 
     async function loadSeats() {
@@ -63,9 +69,6 @@
             loadSeats();
         }
     }
-
-    loadMovieTitle();
-    loadSeats();
 </script>
 </body>
 </html>

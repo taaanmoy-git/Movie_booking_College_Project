@@ -3,6 +3,7 @@ package com.college.moviebooking.controller;
 import com.college.moviebooking.model.Movie;
 import com.college.moviebooking.repository.MovieRepository;
 import com.college.moviebooking.service.BookingService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,13 +21,20 @@ public class MovieController {
         this.bookingService = bookingService;
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<Movie> getMovieById(@PathVariable("id") Long movieId) {
+
+        Movie data = movieRepository.findById(movieId)
+                .orElseThrow(() -> new IllegalArgumentException("Movie not found by id"+ movieId));
+        return ResponseEntity.ok(data);
+    }
     @GetMapping
-    public List<Movie> getMovies() {
-        return movieRepository.findAll();
+    public ResponseEntity<List<Movie>> getAllMovies() {
+        return ResponseEntity.ok(movieRepository.findAll());
     }
 
     @GetMapping("/{id}/seats")
-    public List<Map<String, Object>> getSeats(@PathVariable Long id) {
-        return bookingService.getSeats(id);
+    public ResponseEntity<List<Map<String, Object>>> getSeats(@PathVariable("id") Long movieId) {
+        return ResponseEntity.ok(bookingService.getSeats(movieId));
     }
 }

@@ -47,6 +47,17 @@ public class BookingService {
             seat.put("booked", booked.contains(i));
             seats.add(seat);
         }
+        /* Data Example Inside The List
+         * [
+         *     {"seatNo": 1, "booked": false},
+         *     {"seatNo": 2, "booked": false},
+         *     {"seatNo": 3, "booked": true},
+         *     {"seatNo": 4, "booked": true},
+         *     {"seatNo": 5, "booked": false},
+         *     {"seatNo": 6, "booked": false},
+         *     {"seatNo": 7, "booked": true}
+         * ]
+         */
         return seats;
     }
 

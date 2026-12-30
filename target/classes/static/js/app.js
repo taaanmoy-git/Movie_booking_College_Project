@@ -10,14 +10,9 @@ function logout() {
 
 function requireLogin() {
     let user = getUser();
-    // // Test data only - remove after testing
     // // Test data start
     // if (user == null) {
-    //     user = {
-    //         name: 'Tanmoy Saha',
-    //         email: 'tanmoy@movie.com',
-    //         role: 'USER'
-    //     };
+    //     user = {name: 'Tanmoy Saha', email: 'tanmoy@movie.com',role: 'USER'};
     //     localStorage.setItem('user', JSON.stringify(user));
     // }
     // // Test Data end------
@@ -30,15 +25,12 @@ async function api(path, options = {}) {
         headers: {'Content-Type': 'application/json'},
         // Spread operator copies all properties from the options object.
         ...options
-
         // Alternatively, without using the spread operator,
         // we can manually specify the properties as shown below:
         // method: options.method || 'GET',
         // body: options.body
-        //
         // If method is not provided, GET will be used by default.
         // If body is not provided, it will be undefined.
-        // Use either ...options or the manual approach.
     });
     const contentType = res.headers.get('Content-Type');
     const text = await res.text();

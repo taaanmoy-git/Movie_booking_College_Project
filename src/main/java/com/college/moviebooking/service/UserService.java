@@ -52,8 +52,8 @@ public class UserService {
             log.info("Invalid email or password");
             throw new IllegalArgumentException("Invalid email or password");
         }
-        log.info("User logged in successfully. User ID: {}, Role: {}",
-                user.getId(), user.getRole());
+        log.info("User logged in successfully. User ID: {}, Role: {}, Name: {}",
+                user.getId(), user.getRole(), user.getName());
         return user;
     }
 }

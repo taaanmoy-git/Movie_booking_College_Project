@@ -8,9 +8,9 @@ com\college\moviebooking\repository\UserRepository.class
 com\college\moviebooking\repository\MovieRepository.class
 com\college\moviebooking\DataLoader.class
 com\college\moviebooking\model\Role.class
+com\college\moviebooking\dto\BookingRequestDTO.class
 com\college\moviebooking\exceptions\GlobalExceptionHandler.class
 com\college\moviebooking\repository\BookingRepository.class
 com\college\moviebooking\controller\MovieController.class
-com\college\moviebooking\controller\BookingController$BookingRequest.class
 com\college\moviebooking\MovieBookingApplication.class
 com\college\moviebooking\service\BookingService.class
