@@ -73,6 +73,9 @@ function renderNavbar() {
             </button>
         </nav>`;
 
-    document.getElementById('navbarUsername').textContent = user?.name?.toUpperCase() ?? '';
+    document.getElementById('navbarUsername').textContent =
+        (user?.name ?? '').split(' ')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
     document.getElementById('adminLink').classList.toggle('d-none', !isAdmin);
 }
