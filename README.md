@@ -21,6 +21,7 @@ Admin can view all bookings.
 | POST | /api/register | Register user |
 | POST | /api/login | Login |
 | GET | /api/movies | List 5 movies |
+| GET | /api/movies/{id}|Get movie details by ID|
 | GET | /api/movies/{id}/seats | 20 seats with booked/free status |
 | POST | /api/bookings | Book seats `{userId, movieId, seatNos:[..]}` |
 | GET | /api/bookings/user/{userId} | My bookings |

@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class BookingService {
@@ -36,10 +37,18 @@ public class BookingService {
 
     /** Returns seats 1..20 of a movie, each marked booked or free. */
     public List<Map<String, Object>> getSeats(Long movieId) {
-        Set<Integer> booked = new HashSet<>();
-        for (Booking b : bookingRepository.findByMovieId(movieId)) {
-            booked.add(b.getSeatNo());
+        log.info("inside booking service method getSeats");
+        // Validate movie existence
+        if (!movieRepository.existsById(movieId)) {
+            throw new IllegalArgumentException(
+                    "Movie not found with ID: " + movieId);
         }
+        // Get all booked seat numbers
+        Set<Integer> booked = bookingRepository.findByMovieId(movieId)
+                .stream()
+                .map(Booking::getSeatNo)
+                .collect(Collectors.toSet());
+        // Generate all seats with booking status
         List<Map<String, Object>> seats = new ArrayList<>();
         for (int i = 1; i <= TOTAL_SEATS; i++) {
             Map<String, Object> seat = new LinkedHashMap<>();
@@ -80,6 +89,7 @@ public class BookingService {
                 throw new IllegalArgumentException("Seat " + seatNo + " is already booked");
             }
             try {
+                // Booking class data: public Booking(Movie movie, User user, int seatNo)
                 saved.add(bookingRepository.saveAndFlush(new Booking(movie, user, seatNo)));
             } catch (DataIntegrityViolationException e) {
                 // two users clicked the same seat at the same time
@@ -115,10 +125,8 @@ public class BookingService {
                 .orElseThrow(() -> new IllegalArgumentException("Booking not found"));
         // Check whether the user exists
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> {
-                    return new IllegalArgumentException("User not found");
-                });
-
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+        // Check whether the user delete only his own booking, exception admin
         if (user.getRole() != Role.ADMIN && !booking.getUser().getId().equals(userId)) {
             throw new IllegalArgumentException("You can cancel only your own bookings");
         }

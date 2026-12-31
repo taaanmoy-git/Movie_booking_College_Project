@@ -23,11 +23,11 @@ public class MovieController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Movie> getMovieById(@PathVariable("id") Long movieId) {
-
         Movie data = movieRepository.findById(movieId)
                 .orElseThrow(() -> new IllegalArgumentException("Movie not found by id"+ movieId));
         return ResponseEntity.ok(data);
     }
+
     @GetMapping
     public ResponseEntity<List<Movie>> getAllMovies() {
         return ResponseEntity.ok(movieRepository.findAll());
