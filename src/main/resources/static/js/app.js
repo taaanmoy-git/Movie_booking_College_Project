@@ -22,7 +22,8 @@ function requireLogin() {
 
 async function api(path, options = {}) {
     const res = await fetch('/api' + path, {
-        headers: {'Content-Type': 'application/json'}, // Spread operator copies all properties from the options object.
+        headers: {'Content-Type': 'application/json'},
+        // Spread operator copies all properties from the options object.
         ...options
         // Alternatively, without using the spread operator,
         // we can manually specify the properties as shown below:
