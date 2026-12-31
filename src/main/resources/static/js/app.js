@@ -10,12 +10,12 @@ function logout() {
 
 function requireLogin() {
     let user = getUser();
-    // // Test data start
+    // Test data start
     // if (user == null) {
-    //     user = {name: 'Tanmoy Saha', email: 'tanmoy@movie.com',role: 'USER'};
+    //     user = {name: 'admin', email: 'admin@movie.com',role: 'ADMIN'};
     //     localStorage.setItem('user', JSON.stringify(user));
     // }
-    // // Test Data end------
+    // Test Data end------
     if (!user) window.location.href = 'login.html';
     return user;
 }
@@ -61,7 +61,7 @@ function renderNavbar() {
 
     navbar.innerHTML = `
         <nav class="navbar navbar-expand navbar-dark bg-dark px-3">
-            <a class="navbar-brand" href="movies.html">Home</a>
+            <a class="navbar-brand" href="home.html">Home</a>
             <div class="navbar-nav me-auto">
                 <a class="nav-link" href="movies.html">Movies</a>
                 <a class="nav-link" href="bookings.html">My Bookings</a>
@@ -73,6 +73,6 @@ function renderNavbar() {
             </button>
         </nav>`;
 
-    document.getElementById('navbarUsername').textContent = user?.name ?? '';
+    document.getElementById('navbarUsername').textContent = user?.name?.toUpperCase() ?? '';
     document.getElementById('adminLink').classList.toggle('d-none', !isAdmin);
 }

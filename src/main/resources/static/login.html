@@ -62,7 +62,8 @@
                 })
             });
             localStorage.setItem('user', JSON.stringify(user));
-            window.location.href = user.role === 'ADMIN' ? 'admin.html' : 'movies.html';
+            // window.location.href = user.role === 'ADMIN' ? 'admin.html' : 'movies.html';
+            window.location.href = 'home.html';
         } catch (e) {
             showMessage(e.message);
         }
