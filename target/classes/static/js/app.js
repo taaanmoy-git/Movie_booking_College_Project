@@ -79,3 +79,14 @@ function renderNavbar() {
             .join(' ');
     document.getElementById('adminLink').classList.toggle('d-none', !isAdmin);
 }
+
+// Website Favicon
+function renderFavicon() {
+    const link = document.createElement('link');
+    link.rel = 'icon';
+    link.type = 'image/x-icon';
+    link.href = '/favicon.ico';
+    document.head.appendChild(link);
+}
+// Automatically load favicon
+renderFavicon();
