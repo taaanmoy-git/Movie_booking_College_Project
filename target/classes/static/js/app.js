@@ -61,7 +61,7 @@ function renderNavbar() {
 
     navbar.innerHTML = `
         <nav class="navbar navbar-expand navbar-dark bg-dark px-3">
-            <a class="navbar-brand" href="movies.html">Movie Tickets</a>
+            <a class="navbar-brand" href="movies.html">Home</a>
             <div class="navbar-nav me-auto">
                 <a class="nav-link" href="movies.html">Movies</a>
                 <a class="nav-link" href="bookings.html">My Bookings</a>
