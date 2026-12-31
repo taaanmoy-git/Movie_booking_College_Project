@@ -36,7 +36,7 @@ async function api(path, options = {}) {
     const text = await res.text();
     const data = contentType && contentType.includes('application/json') ? JSON.parse(text) : null;
     if (!res.ok) {
-        const errorMessage = data && data.message ? data.message : 'Something went wrong';
+        const errorMessage = data?.message || data?.error || 'Something went wrong';
         throw new Error(errorMessage);
     }
     return data;
