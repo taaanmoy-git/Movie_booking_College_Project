@@ -16,14 +16,14 @@ Admin can view all bookings.
 6. Register a new account for a normal user.
 
 ## REST APIs
-| Method | URL | Purpose |
-|---|---|---|
-| POST | /api/register | Register user |
-| POST | /api/login | Login |
-| GET | /api/movies | List 5 movies |
-| GET | /api/movies/{id}|Get movie details by ID|
-| GET | /api/movies/{id}/seats | 20 seats with booked/free status |
+| Method | URL | Purpose                                      |
+|---|---|----------------------------------------------|
+| POST | /api/register | Register user                                |
+| POST | /api/login | Login                                        |
+| GET | /api/movies | List 5 movies                                |
+| GET | /api/movies/{id}| Get movie details by movieId                 |
+| GET | /api/movies/{id}/seats | 20 seats with booked/free status             |
 | POST | /api/bookings | Book seats `{userId, movieId, seatNos:[..]}` |
-| GET | /api/bookings/user/{userId} | My bookings |
-| DELETE | /api/bookings/{id}?userId= | Cancel booking |
-| GET | /api/admin/bookings?adminId= | All bookings (admin) |
+| GET | /api/bookings/user/{userId} | My bookings                                  |
+| DELETE | /api/bookings/{id}?userId= | Cancel booking                               |
+| GET | /api/admin/bookings?adminId= | All bookings (admin)                         |
