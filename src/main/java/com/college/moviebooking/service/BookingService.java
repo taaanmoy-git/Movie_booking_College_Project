@@ -1,9 +1,7 @@
 package com.college.moviebooking.service;
 
-import com.college.moviebooking.model.Booking;
-import com.college.moviebooking.model.Movie;
-import com.college.moviebooking.model.Role;
-import com.college.moviebooking.model.User;
+import com.college.moviebooking.model.*;
+import com.college.moviebooking.repository.BookingCancellationAuditRepository;
 import com.college.moviebooking.repository.BookingRepository;
 import com.college.moviebooking.repository.MovieRepository;
 import com.college.moviebooking.repository.UserRepository;
@@ -27,12 +25,15 @@ public class BookingService {
     private final MovieRepository movieRepository;
     private final UserRepository userRepository;
 
+    private final BookingCancellationAuditRepository bookingCancellationAuditRepository;
+
     public BookingService(BookingRepository bookingRepository,
                           MovieRepository movieRepository,
-                          UserRepository userRepository) {
+                          UserRepository userRepository, BookingCancellationAuditRepository bookingCancellationAuditRepository) {
         this.bookingRepository = bookingRepository;
         this.movieRepository = movieRepository;
         this.userRepository = userRepository;
+        this.bookingCancellationAuditRepository= bookingCancellationAuditRepository;
     }
 
     /** Returns seats 1..20 of a movie, each marked booked or free. */
@@ -120,6 +121,7 @@ public class BookingService {
         return bookings;
     }
 
+    @Transactional
     public void cancel(Long bookingId, Long userId) {
         Booking booking = bookingRepository.findById(bookingId)
                 .orElseThrow(() -> new IllegalArgumentException("Booking not found"));
@@ -130,7 +132,19 @@ public class BookingService {
         if (user.getRole() != Role.ADMIN && !booking.getUser().getId().equals(userId)) {
             throw new IllegalArgumentException("You can cancel only your own bookings");
         }
+        // Prepare cancellation audit data
+        BookingCancellationAudit audit = new BookingCancellationAudit(
+                booking.getId(),
+                booking.getMovie().getId(),
+                booking.getUser().getId(),
+                booking.getSeatNo(),
+                "user_id:" + user.getId()
+                        + ", name:" + user.getName()
+                        + ", role:" + user.getRole()
+        );
         bookingRepository.delete(booking);
+        // Save cancelled booking details into audit table
+        bookingCancellationAuditRepository.save(audit);
     }
 
     public List<Booking> getAllBookings(Long adminId) {
