@@ -1,7 +1,9 @@
 package com.college.moviebooking.controller;
 
+import com.college.moviebooking.dto.BookingCancellationAuditDTO;
 import com.college.moviebooking.dto.BookingRequestDTO;
 import com.college.moviebooking.model.Booking;
+import com.college.moviebooking.model.BookingCancellationAudit;
 import com.college.moviebooking.service.BookingService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -33,13 +35,18 @@ public class BookingController {
     }
 
     @DeleteMapping("/bookings/{id}")
-    public ResponseEntity<Map<String, String>> cancel(@PathVariable Long id, @RequestParam Long userId) {
-        bookingService.cancel(id, userId);
+    public ResponseEntity<Map<String, String>> cancel(@PathVariable("id") Long bookingId, @RequestParam Long userId) {
+        bookingService.cancel(bookingId, userId);
         return ResponseEntity.ok(Map.of("message", "Booking cancelled"));
     }
 
     @GetMapping("/admin/allbookings")
     public ResponseEntity<List<Booking>> allBookings(@RequestParam Long adminId) {
         return new ResponseEntity<>(bookingService.getAllBookings(adminId), HttpStatus.OK);
+    }
+
+    @GetMapping("/admin/allcanceledbookings")
+    public ResponseEntity<List<BookingCancellationAuditDTO>> allCanceledBookings(@RequestParam Long adminId) {
+        return new ResponseEntity<>(bookingService.getAllCanceledBookings(adminId),HttpStatus.OK);
     }
 }

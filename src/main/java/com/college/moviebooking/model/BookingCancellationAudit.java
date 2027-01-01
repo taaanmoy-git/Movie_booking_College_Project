@@ -34,6 +34,9 @@ public class BookingCancellationAudit {
     @Check(constraints = "action = 'CANCELLED'")
     private String action;
 
+    @Column(name = "booked_by", nullable = false)
+    private String bookedBy;
+
     @Column(name = "cancelled_at", nullable = false)
     private LocalDateTime cancelledAt;
 
@@ -49,6 +52,7 @@ public class BookingCancellationAudit {
                                     Long movieId,
                                     Long userId,
                                     int seatNo,
+                                    String bookedBy,
                                     String cancelledBy) {
 
         this.bookingId = bookingId;
@@ -56,6 +60,7 @@ public class BookingCancellationAudit {
         this.userId = userId;
         this.seatNo = seatNo;
         this.action = "CANCELLED";
+        this.bookedBy = bookedBy;
         this.cancelledAt = LocalDateTime.now();
         this.cancelledBy = cancelledBy;
     }
@@ -82,6 +87,10 @@ public class BookingCancellationAudit {
 
     public String getAction() {
         return action;
+    }
+
+    public String getBookedBy() {
+        return bookedBy;
     }
 
     public LocalDateTime getCancelledAt() {

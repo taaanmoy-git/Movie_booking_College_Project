@@ -5,6 +5,7 @@ com\college\moviebooking\model\Booking.class
 com\college\moviebooking\controller\BookingController.class
 com\college\moviebooking\service\UserService.class
 com\college\moviebooking\model\Movie.class
+com\college\moviebooking\dto\BookingCancellationAuditDTO.class
 com\college\moviebooking\repository\UserRepository.class
 com\college\moviebooking\repository\MovieRepository.class
 com\college\moviebooking\DataLoader.class

@@ -69,6 +69,7 @@ function renderNavbar() {
                 <a class="nav-link" href="movies.html">Movies</a>
                 <a class="nav-link" href="bookings.html">My Bookings</a>
                 <a class="nav-link d-none" id="adminLink" href="admin.html">All Bookings</a>
+                <a class="nav-link d-none" id="adminCanceledLink" href="admincanceled.html">All Cancelled Bookings</a>
             </div>
             <!-- User Details and Logout -->
             <div class="d-flex align-items-center gap-3">
@@ -80,6 +81,7 @@ function renderNavbar() {
         .map(word => word.charAt(0).toUpperCase() + word.slice(1))
         .join(' ');
     document.getElementById('adminLink').classList.toggle('d-none', !isAdmin);
+    document.getElementById('adminCanceledLink').classList.toggle('d-none', !isAdmin);
 }
 
 // Website Favicon FOR ALL PAGE

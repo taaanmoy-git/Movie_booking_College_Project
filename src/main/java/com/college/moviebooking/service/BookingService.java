@@ -1,5 +1,6 @@
 package com.college.moviebooking.service;
 
+import com.college.moviebooking.dto.BookingCancellationAuditDTO;
 import com.college.moviebooking.model.*;
 import com.college.moviebooking.repository.BookingCancellationAuditRepository;
 import com.college.moviebooking.repository.BookingRepository;
@@ -17,38 +18,32 @@ import java.util.stream.Collectors;
 @Service
 public class BookingService {
 
-    private static final Logger log =
-            LoggerFactory.getLogger(BookingService.class);
     public static final int TOTAL_SEATS = 20;
-
+    private static final Logger log = LoggerFactory.getLogger(BookingService.class);
     private final BookingRepository bookingRepository;
     private final MovieRepository movieRepository;
     private final UserRepository userRepository;
 
     private final BookingCancellationAuditRepository bookingCancellationAuditRepository;
 
-    public BookingService(BookingRepository bookingRepository,
-                          MovieRepository movieRepository,
-                          UserRepository userRepository, BookingCancellationAuditRepository bookingCancellationAuditRepository) {
+    public BookingService(BookingRepository bookingRepository, MovieRepository movieRepository, UserRepository userRepository, BookingCancellationAuditRepository bookingCancellationAuditRepository) {
         this.bookingRepository = bookingRepository;
         this.movieRepository = movieRepository;
         this.userRepository = userRepository;
-        this.bookingCancellationAuditRepository= bookingCancellationAuditRepository;
+        this.bookingCancellationAuditRepository = bookingCancellationAuditRepository;
     }
 
-    /** Returns seats 1..20 of a movie, each marked booked or free. */
+    /**
+     * Returns seats 1..20 of a movie, each marked booked or free.
+     */
     public List<Map<String, Object>> getSeats(Long movieId) {
         log.info("inside booking service method getSeats");
         // Validate movie existence
         if (!movieRepository.existsById(movieId)) {
-            throw new IllegalArgumentException(
-                    "Movie not found with ID: " + movieId);
+            throw new IllegalArgumentException("Movie not found with ID: " + movieId);
         }
         // Get all booked seat numbers
-        Set<Integer> booked = bookingRepository.findByMovieId(movieId)
-                .stream()
-                .map(Booking::getSeatNo)
-                .collect(Collectors.toSet());
+        Set<Integer> booked = bookingRepository.findByMovieId(movieId).stream().map(Booking::getSeatNo).collect(Collectors.toSet());
         // Generate all seats with booking status
         List<Map<String, Object>> seats = new ArrayList<>();
         for (int i = 1; i <= TOTAL_SEATS; i++) {
@@ -76,10 +71,8 @@ public class BookingService {
         if (seatNos == null || seatNos.isEmpty()) {
             throw new IllegalArgumentException("Select at least one seat");
         }
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("User not found"));
-        Movie movie = movieRepository.findById(movieId)
-                .orElseThrow(() -> new IllegalArgumentException("Movie not found"));
+        User user = userRepository.findById(userId).orElseThrow(() -> new IllegalArgumentException("User not found"));
+        Movie movie = movieRepository.findById(movieId).orElseThrow(() -> new IllegalArgumentException("Movie not found"));
 
         List<Booking> saved = new ArrayList<>();
         for (int seatNo : new LinkedHashSet<>(seatNos)) {
@@ -116,41 +109,28 @@ public class BookingService {
         if (bookings.isEmpty()) {
             throw new IllegalArgumentException("No bookings found");
         }
-        log.info("Successfully fetched {} bookings for userId: {}",
-                bookings.size(), userId);
+        log.info("Successfully fetched {} bookings for userId: {}", bookings.size(), userId);
         return bookings;
     }
 
     @Transactional
     public void cancel(Long bookingId, Long userId) {
-        Booking booking = bookingRepository.findById(bookingId)
-                .orElseThrow(() -> new IllegalArgumentException("Booking not found"));
+        Booking booking = bookingRepository.findById(bookingId).orElseThrow(() -> new IllegalArgumentException("Booking not found"));
         // Check whether the user exists
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+        User user = userRepository.findById(userId).orElseThrow(() -> new IllegalArgumentException("User not found"));
         // Check whether the user delete only his own booking, exception admin
         if (user.getRole() != Role.ADMIN && !booking.getUser().getId().equals(userId)) {
             throw new IllegalArgumentException("You can cancel only your own bookings");
         }
         // Prepare cancellation audit data
-        BookingCancellationAudit audit = new BookingCancellationAudit(
-                booking.getId(),
-                booking.getMovie().getId(),
-                booking.getUser().getId(),
-                booking.getSeatNo(),
-                "user_id:" + user.getId()
-                        + ", name:" + user.getName()
-                        + ", role:" + user.getRole()
-        );
+        BookingCancellationAudit audit = new BookingCancellationAudit(booking.getId(), booking.getMovie().getId(), booking.getUser().getId(), booking.getSeatNo(),booking.getUser().getName(), "user_id:" + user.getId() + ", name:" + user.getName() + ", role:" + user.getRole());
         bookingRepository.delete(booking);
         // Save cancelled booking details into audit table
         bookingCancellationAuditRepository.save(audit);
     }
 
     public List<Booking> getAllBookings(Long adminId) {
-        User admin = userRepository.findById(adminId)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("User not found"));
+        User admin = userRepository.findById(adminId).orElseThrow(() -> new IllegalArgumentException("User not found"));
         // Validate admin role using enum comparison
         if (admin.getRole() != Role.ADMIN) {
             throw new IllegalArgumentException("Only admin can view all bookings");
@@ -161,8 +141,34 @@ public class BookingService {
         if (bookings.isEmpty()) {
             throw new IllegalArgumentException("No bookings found");
         }
-        log.info("Successfully fetched {} bookings for adminId: {}",
-                bookings.size(), adminId);
+        log.info("Successfully fetched {} bookings for adminId: {}", bookings.size(), adminId);
         return bookings;
+    }
+
+    public List<BookingCancellationAuditDTO> getAllCanceledBookings(Long adminId) {
+        User admin = userRepository.findById(adminId).orElseThrow(() -> new IllegalArgumentException("User not found"));
+        // Validate admin role using enum comparison
+        if (admin.getRole() != Role.ADMIN) {
+            throw new IllegalArgumentException("Only admin can view all cancelled bookings");
+        }
+        // Retrieve all cancelled booking records from the database
+        List<BookingCancellationAudit> bookingCancellationAudits = bookingCancellationAuditRepository.findAll();
+        // Check whether cancelled bookings exist
+        if (bookingCancellationAudits.isEmpty()) {
+            throw new IllegalArgumentException("No cancelled bookings found");
+        }
+        log.info("Successfully fetched {} cancelled bookings for adminId: {}", bookingCancellationAudits.size(), adminId);
+        // Create DTO list
+        List<BookingCancellationAuditDTO> result = new ArrayList<>();
+        for (BookingCancellationAudit b : bookingCancellationAudits) {
+            String movieName = movieRepository.findById(b.getMovieId()).map(Movie::getTitle).orElse(null);
+            String userEmail = userRepository.findById(b.getUserId()).map(User::getEmail).orElse(null);
+
+            // Create DTO object
+            BookingCancellationAuditDTO dto = new BookingCancellationAuditDTO(b.getAuditId(), b.getBookingId(), movieName, b.getSeatNo(), b.getBookedBy(), userEmail, b.getCancelledAt(), b.getCancelledBy());
+
+            result.add(dto);
+        }
+        return result;
     }
 }
